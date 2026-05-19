@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Суши Селл — Премиум доставка в Красноярске</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --bg2: #111111;
+            --bg3: #1a1a1a;
+            --card-bg: #121212;
+            --white: #ffffff;
+            --orange: #ff4d00;
+            --orange-hover: #e64500;
+            --orange-glow: rgba(255, 77, 0, 0.2);
+            --text-gray: #888888;
+            --text-light: #aaaaaa;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-light: rgba(255, 255, 255, 0.1);
+            --transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+            --radius-sm: 10px;
+            --radius: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+            --shadow-btn: 0 8px 28px rgba(255, 77, 0, 0.3);
+        }
+
+        body.light-mode {
+            --bg: #f2f2f5;
+            --bg2: #ffffff;
+            --bg3: #f9f9fb;
+            --card-bg: #ffffff;
+            --white: #121212;
+            --text-gray: #666666;
+            --text-light: #888888;
+            --border: rgba(0, 0, 0, 0.06);
+            --border-light: rgba(0, 0, 0, 0.1);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            transition: background 0.5s, color 0.5s;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 4px; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 5%;
+            background: rgba(10, 10, 10, 0.75);
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            border-bottom: 1px solid var(--border);
+            transition: background 0.5s;
+        }
+        body.light-mode .navbar {
+            background: rgba(242, 242, 245, 0.78);
+        }
+        .logo {
+            font-weight: 900;
+            font-size: 26px;
+            text-decoration: none;
+            color: var(--white);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .logo span { color: var(--orange); }
+        .logo-sub {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            margin-left: 4px;
+            margin-top: 2px;
+        }
+
+        .theme-btn {
+            background: none;
+            border: 1.5px solid var(--border-light);
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-btn:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+            background: var(--orange-glow);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 140px 5% 60px;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(255, 77, 0, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-weight: 900;
+            font-size: clamp(38px, 7vw, 72px);
+            letter-spacing: -2px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .hero h1 .accent { color: var(--orange); }
+        .hero .sub {
+            font-size: 17px;
+            color: var(--text-gray);
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Сетка меню */
+        .menu-section {
+            padding: 0 5% 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-weight: 900;
+            font-size: 32px;
+            letter-spacing: -1px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .sushi-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+        .sushi-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--orange);
+            box-shadow: 0 16px 40px rgba(255, 77, 0, 0.12);
+        }
+        .sushi-img-wrap {
+            height: 200px;
+            overflow: hidden;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            background: var(--bg3);
+        }
+        .sushi-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .sushi-card:hover .sushi-img {
+            transform: scale(1.05);
+        }
+        .sushi-name {
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+        .sushi-price {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--orange);
+        }
+        .sushi-desc-short {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        /* Модальное окно */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+            backdrop-filter: blur(6px);
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            background: var(--bg2);
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: var(--radius-xl);
+            border: 1.5px solid var(--border-light);
+            padding: 28px;
+            animation: slideUp 0.4s ease;
+            position: relative;
+        }
+        .modal-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(0,0,0,0.6);
+            border: 1.5px solid var(--border-light);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        .modal-close:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+        .modal-title {
+            font-weight: 900;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+        .modal-price {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--orange);
+            margin-bottom: 16px;
+        }
+        .modal-weight {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+        }
+        .modal-ingredients {
+            background: var(--bg3);
+            padding: 16px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            border-left: 3px solid var(--orange);
+        }
+        .modal-ingredients h4 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--orange);
+            margin-bottom: 10px;
+        }
+        .modal-ingredients p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        .btn-order {
+            background: var(--orange);
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 8px;
+        }
+        .btn-order:hover {
+            background: var(--orange-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-btn);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 5%;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 42px; }
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навбар -->
+    <nav class="navbar">
+        <a href="#" class="logo">SUSHI<span>SELL</span></a>
+        <div class="logo-sub">Красноярск · с 2021</div>
+        <button class="theme-btn" id="themeToggle" title="Сменить тему">◐</button>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <h1>СУШИ<span class="accent">SELL</span></h1>
+        <p class="sub">Свежие роллы с доставкой по Красноярску. Безупречное качество, премиальные ингредиенты.</p>
+    </header>
+
+    <!-- Меню -->
+    <section class="menu-section">
+        <h2 class="section-title">Наше меню</h2>
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <footer>
+        г. Красноярск, ул. Ленина, 55 · доставка от 30 мин · тел. +7 (391) 200-00-00
+    </footer>
+
+    <!-- Модальное окно -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <img id="modalImg" class="modal-img" src="" alt="">
+            <div class="modal-title" id="modalTitle"></div>
+            <div class="modal-price" id="modalPrice"></div>
+            <div class="modal-weight" id="modalWeight"></div>
+            <div class="modal-ingredients">
+                <h4>Состав</h4>
+                <p id="modalIngredients"></p>
+            </div>
+            <button class="btn-order" onclick="closeModal()">Заказать</button>
+        </div>
+    </div>
+
+    <script>
+        // Данные роллов
+        const menuItems = [
+            {
+                name: 'Филадельфия',
+                price: 690,
+                weight: '280 г / 8 шт.',
+                ingredients: 'Лосось свежий, сливочный сыр, огурец, рис, нори',
+                img: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&h=400&fit=crop'
+            },
+            {
+                name: 'Калифорния',
+                price: 590,
+                weight: '250 г / 8 шт.',
+                ingredients: 'Краб (сурими), авокадо, огурец, рис, нори, икра тобико',
+                img: 'https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&h=400&fit=crop'
+            },
+            {
+                name: 'Дракон',
+                price: 720,
+                weight: '300 г / 8 шт.',
+                ingredients: 'Угорь копчёный, сливочный сыр, огурец, рис, нори, унаги соус',
+                img: 'https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600&h=400&fit=crop'
+            },
+            {
+                name: 'Запечённый краб',
+                price: 650,
+                weight: '270 г / 8 шт.',
+                ingredients: 'Краб, сливочный сыр, соус спайси, рис, нори',
+                img: 'https://images.unsplash.com/photo-1563612111462-f2a7a7e5f4d8?w=600&h=400&fit=crop'
+            },
+            {
+                name: 'Спайси тунец',
+                price: 710,
+                weight: '260 г / 8 шт.',
+                ingredients: 'Тунец, соус спайси, огурец, рис, нори, кунжут',
+                img: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?w=600&h=400&fit=crop'
+            },
+            {
+                name: 'Темпура лосось',
+                price: 680,
+                weight: '290 г / 8 шт.',
+                ingredients: 'Лосось, сливочный сыр, огурец, темпура, рис, нори',
+                img: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&h=400&fit=crop'
+            }
+        ];
+
+        // Рендер меню
+        const grid = document.getElementById('menuGrid');
+        grid.innerHTML = menuItems.map(item => `
+            <div class="sushi-card" onclick="openModal('${item.name}')">
+                <div class="sushi-img-wrap">
+                    <img class="sushi-img" src="${item.img}" alt="${item.name}" loading="lazy">
+                </div>
+                <div class="sushi-name">${item.name}</div>
+                <div class="sushi-price">${item.price} ₽</div>
+                <div class="sushi-desc-short">${item.weight}</div>
+            </div>
+        `).join('');
+
+        // Открытие модального окна
+        function openModal(name) {
+            const item = menuItems.find(i => i.name === name);
+            if (!item) return;
+            document.getElementById('modalImg').src = item.img;
+            document.getElementById('modalTitle').textContent = item.name;
+            document.getElementById('modalPrice').textContent = item.price + ' ₽';
+            document.getElementById('modalWeight').textContent = 'Вес: ' + item.weight;
+            document.getElementById('modalIngredients').textContent = item.ingredients;
+            document.getElementById('detailsModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('detailsModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Закрытие по клику на оверлей
+        document.getElementById('detailsModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Тема
+        const themeBtn = document.getElementById('themeToggle');
+        if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
+        themeBtn.addEventListener('click', () => {
+            const isLight = document.body.classList.toggle('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
+    </script>
+</body>
+</html>
